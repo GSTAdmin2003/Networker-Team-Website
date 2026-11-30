@@ -32,3 +32,16 @@ describe("robots", () => {
     });
   });
 });
+
+describe("asset cache headers", () => {
+  it("gives /images/* and every app icon the same 1-week Cache-Control", async () => {
+    const { default: config } = await import("../../next.config");
+    const rules = await config.headers!();
+    const cache = (source: string) =>
+      rules.find((r) => r.source === source)?.headers.find((h) => h.key === "Cache-Control")?.value;
+    const week = "public, max-age=604800, stale-while-revalidate=86400";
+    for (const source of ["/images/:path*", "/icon.png", "/apple-icon.png", "/favicon.ico"]) {
+      expect(cache(source), source).toBe(week);
+    }
+  });
+});

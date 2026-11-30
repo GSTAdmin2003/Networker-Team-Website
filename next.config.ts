@@ -11,7 +11,7 @@ const nextConfig: NextConfig = {
     globalNotFound: true,
   },
   async headers() {
-    // public/ and app/icon.png filenames are not content-hashed, so cache for
+    // public/ and app/ icon filenames are not content-hashed, so cache for
     // a week and revalidate in the background rather than `immutable`.
     const assetCache = "public, max-age=604800, stale-while-revalidate=86400";
     return [
@@ -19,10 +19,11 @@ const nextConfig: NextConfig = {
         source: "/images/:path*",
         headers: [{ key: "Cache-Control", value: assetCache }],
       },
-      {
-        source: "/icon.png",
+      // App-router icon files (app/icon.png, app/apple-icon.png, app/favicon.ico).
+      ...["/icon.png", "/apple-icon.png", "/favicon.ico"].map((source) => ({
+        source,
         headers: [{ key: "Cache-Control", value: assetCache }],
-      },
+      })),
     ];
   },
   async redirects() {

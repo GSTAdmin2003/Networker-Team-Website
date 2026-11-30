@@ -20,6 +20,7 @@
   font-weight: 800;
   line-height: 1.15;
   margin-bottom: 20px;
+  overflow-wrap: break-word;
 }
 
 .copy h1 span {
@@ -165,7 +166,7 @@
   }
 
   .container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
 }

@@ -106,7 +106,10 @@ export function Header({ locale, dict, home = "" }: Props) {
     };
   }, [menuOpen, servicesOpen]);
 
-  const active = useActiveSection();
+  // The scroll-spy only applies on the home page; elsewhere (e.g. the 404
+  // page) none of its sections exist, so no nav item is current.
+  const spied = useActiveSection();
+  const active = home ? null : spied;
   const current = (section: SectionId) =>
     active === section ? { "aria-current": "location" as const, className: styles.active } : {};
 

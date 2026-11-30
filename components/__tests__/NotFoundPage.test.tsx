@@ -26,6 +26,12 @@ describe("NotFoundPage", () => {
     }
   });
 
+  it.each(locales)("marks no header nav item as current in %s", (locale) => {
+    const { container } = render(<NotFoundPage locale={locale} />);
+    expect(container.querySelector('header [aria-current="location"]')).toBeNull();
+    expect(container.querySelector("header .active")).toBeNull();
+  });
+
   it("points the header's section links at the locale's home page", () => {
     const dict = getDictionary("ru");
     const { container } = render(<NotFoundPage locale="ru" />);

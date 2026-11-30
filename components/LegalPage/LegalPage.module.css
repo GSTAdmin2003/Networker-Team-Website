@@ -177,3 +177,13 @@
     line-height: 44px;
   }
 }
+
+/* Small phones: the longest ka/ru h1 words (კონფიდენციალურობის, конфиденциальности)
+   are up to ~12.75em wide, so at 28px they exceed the 320px column at 360px and
+   overflow-wrap splits them mid-word. Scale the size with the viewport so the
+   longest word fits; English words are short and keep 28px. */
+@media (max-width: 400px) {
+  .article h1:not(:lang(en)) {
+    font-size: clamp(20px, 6.5vw, 28px);
+  }
+}

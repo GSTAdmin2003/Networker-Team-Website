@@ -40,6 +40,15 @@ check "/index_en.html -> 308 /en" "$([ "$(status /index_en.html)" = 308 ] && [[ 
 check "/index_ru.html -> 308 /ru" "$([ "$(status /index_ru.html)" = 308 ] && [[ "$(location /index_ru.html)" == */ru ]] && echo 1)"
 check "/xx -> 404" "$([ "$(status /xx)" = 404 ] && echo 1)"
 check "/en/xx -> 404" "$([ "$(status /en/xx)" = 404 ] && echo 1)"
+# 404 pages: inside the site chrome, in the path's locale, linking to its home.
+for spec in "/xx|ka|/" "/en/xx|en|/en" "/ru/xx/yy|ru|/ru"; do
+	IFS="|" read -r path lang home <<<"$spec"
+	body="$(curl -s "$BASE$path")"
+	check "$path 404 html lang=$lang" "$(grep -q "<html lang=\"$lang\"" <<<"$body" && echo 1)"
+	check "$path 404 has header and footer" "$(grep -q '<header' <<<"$body" && grep -q '<footer' <<<"$body" && echo 1)"
+	check "$path 404 links home to $home" "$(grep -q "class=\"btn-primary\" href=\"$home\"" <<<"$body" && echo 1)"
+done
+check "/ru/xx 404 has no Georgian 404 text" "$(curl -s "$BASE/ru/xx" | grep -q 'გვერდი ვერ მოიძებნა\|მთავარ გვერდზე' || echo 1)"
 check "/images/logo-main.svg -> 200" "$([ "$(status /images/logo-main.svg)" = 200 ] && echo 1)"
 
 css="$(curl -s "$BASE/en" | grep -oE '/_next/static/[^"]+\.css' | head -1)"

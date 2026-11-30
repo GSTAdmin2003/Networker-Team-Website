@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { defaultLocale, isLocale, localePath, locales } from "@/lib/i18n/config";
 import { getDictionary, toHeaderDictionary } from "@/lib/i18n";
+import { localeFromPath } from "@/lib/i18n/request";
 import { serviceIds } from "@/lib/site";
 
 function keyPaths(value: unknown, prefix = ""): string[] {
@@ -72,5 +73,16 @@ describe("dictionaries", () => {
     expect(header.a11y).toBe(dict.a11y);
     expect(header.serviceTitles.cfo).toBe(dict.services.items.cfo.title);
     expect(header.languageNames).toBe(dict.languageNames);
+  });
+});
+
+describe("localeFromPath", () => {
+  it("takes the locale from the first path segment, else the default", () => {
+    expect(localeFromPath("/ru/missing")).toBe("ru");
+    expect(localeFromPath("/en/a/b")).toBe("en");
+    expect(localeFromPath("/en")).toBe("en");
+    expect(localeFromPath("/missing")).toBe("ka");
+    expect(localeFromPath("/russia")).toBe("ka");
+    expect(localeFromPath("/")).toBe("ka");
   });
 });

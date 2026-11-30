@@ -436,19 +436,24 @@
     min-height: 44px;
   }
 
-  /* Pills grow to 44px wide; the ::after makes them 44px high without
-     changing the switch's height. */
+  /* 44x45px pills that look 29px high: transparent top/bottom borders the
+     background doesn't paint into, cancelled by negative margins so the
+     switch keeps its height. The elliptical radius keeps the painted pill's
+     15px corners; drop-shadow follows the painted pill, box-shadow wouldn't. */
   .langPill {
-    position: relative;
     display: inline-block;
     min-width: 44px;
     padding: 4px 8px;
+    border-block: 8px solid transparent;
+    margin-block: -8px;
+    border-radius: 15px / 23px;
+    background-clip: padding-box;
     text-align: center;
   }
 
-  .langPill::after {
-    content: "";
-    position: absolute;
-    inset: -8px 0;
+  .langActive,
+  .langActive:hover {
+    box-shadow: none;
+    filter: drop-shadow(0 2px 5px rgba(16, 185, 129, 0.4));
   }
 }

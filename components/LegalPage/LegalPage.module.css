@@ -149,28 +149,24 @@
     font-size: 28px;
   }
 
-  /* 44px tap targets, as on the home page (#595). Language links grow to
-     44px wide and a ::after makes them and the back link 44px high without
-     moving anything. */
-  .langs a,
-  .back {
-    position: relative;
-  }
-
+  /* 44px tap targets that look and sit as before (#595, #655): the language
+     links get transparent top/bottom borders the background doesn't paint
+     into (the elliptical radius keeps the painted corners), the back link a
+     44px line; negative margins cancel the extra height. */
   .langs a {
     min-width: 44px;
+    border-block: 6px solid transparent;
+    margin-block: -6px;
+    border-radius: var(--radius-sm) / calc(var(--radius-sm) + 6px);
+    background-clip: padding-box;
     text-align: center;
   }
 
-  .langs a::after,
-  .back::after {
-    content: "";
-    position: absolute;
-    inset: -6px 0;
-  }
-
-  .back::after {
-    inset: -10px 0;
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -10px 14px;
   }
 
   /* The phone/email lines are only 27px apart when the two phones stack at

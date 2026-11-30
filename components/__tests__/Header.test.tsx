@@ -173,6 +173,15 @@ describe("Header services menu", () => {
   });
 });
 
+describe("Header scroll-spy", () => {
+  it("marks the hero link current on the home page", () => {
+    const { container } = setup();
+    const current = container.querySelectorAll('[aria-current="location"]');
+    expect(current).toHaveLength(1);
+    expect(current[0]).toHaveAttribute("href", "#top");
+  });
+});
+
 describe("Header language switch", () => {
   it("links to each locale's canonical path and marks the current one", () => {
     setup("ru");

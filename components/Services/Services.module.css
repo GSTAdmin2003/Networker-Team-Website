@@ -143,6 +143,15 @@
   }
 }
 
+/* Tablet: two service columns instead of 728px-wide rows. */
+@media (min-width: 700px) and (max-width: 992px) {
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+}
+
 @media (max-width: 768px) {
   .aside h2 {
     font-size: 30px;

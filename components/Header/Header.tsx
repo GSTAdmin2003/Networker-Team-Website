@@ -31,6 +31,9 @@ export function Header({ locale, dict, home = "" }: Props) {
 
   const servicesItem = useRef<HTMLLIElement>(null);
   const servicesLink = useRef<HTMLAnchorElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const megaMenu = useRef<HTMLDivElement>(null);
+  const menuToggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -55,6 +58,50 @@ export function Header({ locale, dict, home = "" }: Props) {
     else root.removeAttribute("data-menu-open");
     return () => root.removeAttribute("data-menu-open");
   }, [menuOpen]);
+
+  // While the mobile menu is open: Tab cycles through the menu and its toggle,
+  // Escape hands focus back to the toggle, and the page behind does not scroll.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const toggle = menuToggle.current;
+
+    function focusables(): HTMLElement[] {
+      const links = Array.from(
+        navRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? [],
+      ).filter((el) => servicesOpen || !megaMenu.current?.contains(el));
+      return toggle ? [...links, toggle] : links;
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        // Runs after the global Escape handler, so the toggle wins.
+        toggle?.focus();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) return;
+      event.preventDefault();
+      const index = items.indexOf(document.activeElement as HTMLElement);
+      const step = event.shiftKey ? -1 : 1;
+      const next =
+        index === -1
+          ? event.shiftKey
+            ? items.length - 1
+            : 0
+          : (index + step + items.length) % items.length;
+      items[next].focus();
+    }
+
+    const body = document.body;
+    const previousOverflow = body.style.overflow;
+    body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      body.style.overflow = previousOverflow;
+    };
+  }, [menuOpen, servicesOpen]);
 
   const active = useActiveSection();
   const current = (section: SectionId) =>
@@ -103,7 +150,7 @@ export function Header({ locale, dict, home = "" }: Props) {
           </span>
         </Link>
 
-        <nav id="mainNav" className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`}>
+        <nav ref={navRef} id="mainNav" className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`}>
           <ul className={styles.navList}>
             <li className={styles.navItem}>
               <a href={`${home}#top`} onClick={closeAll} {...current("hero")}>
@@ -137,7 +184,7 @@ export function Header({ locale, dict, home = "" }: Props) {
                   <FaChevronDown className={styles.arrow} aria-hidden />
                 </button>
               </div>
-              <div className={styles.megaMenu} id="servicesMenu">
+              <div ref={megaMenu} className={styles.megaMenu} id="servicesMenu">
                 <div className={styles.megaContent}>
                   <h4>{dict.nav.ourServices}</h4>
                   <ul className={styles.servicesList}>
@@ -200,6 +247,7 @@ export function Header({ locale, dict, home = "" }: Props) {
             </ExternalLink>
           </div>
           <button
+            ref={menuToggle}
             type="button"
             className={styles.menuToggle}
             aria-controls="mainNav"

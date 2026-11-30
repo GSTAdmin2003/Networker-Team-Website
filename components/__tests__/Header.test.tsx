@@ -47,6 +47,56 @@ describe("Header mobile menu", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
+  it("returns focus to the toggle when Escape closes the menu", async () => {
+    const { dict, user, toggle } = setup();
+    await user.click(toggle);
+    screen.getByRole("link", { name: dict.nav.about }).focus();
+    await user.keyboard("{Escape}");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(toggle).toHaveFocus();
+  });
+
+  it("keeps Tab and Shift+Tab inside the toggle and the open menu", async () => {
+    const { dict, user, toggle } = setup();
+    await user.click(toggle);
+    expect(toggle).toHaveFocus();
+    const home = screen.getByRole("link", { name: dict.nav.home });
+    const contact = screen.getByRole("link", { name: dict.nav.contact });
+
+    await user.tab();
+    expect(home).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(toggle).toHaveFocus();
+    await user.tab({ shift: true });
+    expect(contact).toHaveFocus();
+    await user.tab();
+    expect(toggle).toHaveFocus();
+
+    // The collapsed services list is skipped; once expanded it is reachable.
+    const about = screen.getByRole("link", { name: dict.nav.about });
+    const disclosure = screen.getByRole("button", { name: dict.a11y.toggleServices });
+    about.focus();
+    await user.tab({ shift: true });
+    expect(disclosure).toHaveFocus();
+    await user.click(disclosure);
+    about.focus();
+    await user.tab({ shift: true });
+    expect(document.activeElement?.closest("#servicesMenu")).not.toBeNull();
+  });
+
+  it("locks page scroll only while the menu is open", async () => {
+    const { user, toggle, unmount } = setup();
+    document.body.style.overflow = "auto";
+    await user.click(toggle);
+    expect(document.body.style.overflow).toBe("hidden");
+    await user.click(toggle);
+    expect(document.body.style.overflow).toBe("auto");
+    await user.click(toggle);
+    unmount();
+    expect(document.body.style.overflow).toBe("auto");
+    document.body.style.overflow = "";
+  });
+
   it("closes when a nav link is followed", async () => {
     const { dict, user, toggle } = setup();
     await user.click(toggle);

@@ -10,6 +10,21 @@ const nextConfig: NextConfig = {
     // paths outside any locale need a standalone 404 document.
     globalNotFound: true,
   },
+  async headers() {
+    // public/ and app/icon.png filenames are not content-hashed, so cache for
+    // a week and revalidate in the background rather than `immutable`.
+    const assetCache = "public, max-age=604800, stale-while-revalidate=86400";
+    return [
+      {
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: assetCache }],
+      },
+      {
+        source: "/icon.png",
+        headers: [{ key: "Cache-Control", value: assetCache }],
+      },
+    ];
+  },
   async redirects() {
     return [
       // One canonical URL for Georgian (served at `/` via the rewrite below).

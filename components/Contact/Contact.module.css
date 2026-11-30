@@ -266,6 +266,17 @@
   }
 }
 
+/* Tablet: two tiles per row; an odd last tile takes the full row. */
+@media (min-width: 700px) and (max-width: 992px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tiles > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 768px) {
   /* 44px-high tap targets for the phone/email links, layout unchanged. */
   .details dd a {

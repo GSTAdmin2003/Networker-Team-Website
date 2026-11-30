@@ -278,14 +278,12 @@
 }
 
 @media (max-width: 768px) {
-  /* 44px-high tap targets for the phone/email links, layout unchanged. */
+  /* 44px-high tap targets for the phone/email links; the negative margins
+     keep the layout as it was. */
   .details dd a {
-    position: relative;
-  }
-
-  .details dd a::after {
-    content: "";
-    position: absolute;
-    inset: -12px 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -12px;
   }
 }

@@ -34,13 +34,19 @@ export function Header({ locale, dict, home = "" }: Props) {
   const navRef = useRef<HTMLElement>(null);
   const megaMenu = useRef<HTMLDivElement>(null);
   const menuToggle = useRef<HTMLButtonElement>(null);
+  // Read by the global Escape handler, which is registered once.
+  const menuOpenRef = useRef(false);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
       // Hiding the menu would leave a focused link invisible and the browser
       // would drop focus to <body>; hand it back to the trigger instead.
-      if (servicesItem.current?.contains(document.activeElement)) {
+      if (menuOpenRef.current) {
+        // Done here, not in the menu's own listener: closing commits (and
+        // removes that listener) before the browser would get to run it.
+        menuToggle.current?.focus();
+      } else if (servicesItem.current?.contains(document.activeElement)) {
         servicesLink.current?.focus();
       }
       setMenuOpen(false);
@@ -53,6 +59,7 @@ export function Header({ locale, dict, home = "" }: Props) {
 
   // Lets page-level CSS react to the open menu (the mobile action bar hides).
   useEffect(() => {
+    menuOpenRef.current = menuOpen;
     const root = document.documentElement;
     if (menuOpen) root.setAttribute("data-menu-open", "");
     else root.removeAttribute("data-menu-open");
@@ -60,7 +67,8 @@ export function Header({ locale, dict, home = "" }: Props) {
   }, [menuOpen]);
 
   // While the mobile menu is open: Tab cycles through the menu and its toggle,
-  // Escape hands focus back to the toggle, and the page behind does not scroll.
+  // Escape (handled globally above) returns focus to the toggle, and the page
+  // behind does not scroll.
   useEffect(() => {
     if (!menuOpen) return;
     const toggle = menuToggle.current;
@@ -73,11 +81,6 @@ export function Header({ locale, dict, home = "" }: Props) {
     }
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") {
-        // Runs after the global Escape handler, so the toggle wins.
-        toggle?.focus();
-        return;
-      }
       if (event.key !== "Tab") return;
       const items = focusables();
       if (items.length === 0) return;

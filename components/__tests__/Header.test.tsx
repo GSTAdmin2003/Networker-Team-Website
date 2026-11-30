@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Header } from "@/components/Header/Header";
 import { getDictionary, toHeaderDictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
@@ -54,6 +54,35 @@ describe("Header mobile menu", () => {
     await user.keyboard("{Escape}");
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     expect(toggle).toHaveFocus();
+  });
+
+  it("returns focus to the toggle on Escape when React commits between listeners", async () => {
+    // A real browser runs a microtask checkpoint after each listener, so React
+    // commits the close (and its effect cleanups) before the next listener runs.
+    const addListener = document.addEventListener.bind(document);
+    const removeListener = document.removeEventListener.bind(document);
+    const wrapped = new Map<EventListenerOrEventListenerObject, EventListener>();
+    const spyAdd = vi.spyOn(document, "addEventListener").mockImplementation((type, listener, options) => {
+      if (type !== "keydown" || typeof listener !== "function") return addListener(type, listener, options);
+      const wrapper: EventListener = (event) => act(() => listener(event));
+      wrapped.set(listener, wrapper);
+      addListener(type, wrapper, options);
+    });
+    const spyRemove = vi.spyOn(document, "removeEventListener").mockImplementation((type, listener, options) => {
+      removeListener(type, (listener && wrapped.get(listener)) ?? listener, options);
+    });
+    try {
+      const { dict, user, toggle } = setup();
+      await user.click(toggle);
+      const home = screen.getByRole("link", { name: dict.nav.home });
+      home.focus();
+      home.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+      expect(toggle).toHaveFocus();
+    } finally {
+      spyAdd.mockRestore();
+      spyRemove.mockRestore();
+    }
   });
 
   it("keeps Tab and Shift+Tab inside the toggle and the open menu", async () => {

@@ -1,17 +1,22 @@
-import Link from "next/link";
+import type { Metadata } from "next";
+import { locale as rootLocale } from "next/root-params";
+import { NotFoundPage } from "@/components/NotFound/NotFoundPage";
 import { getDictionary } from "@/lib/i18n";
-import { defaultLocale, localePath } from "@/lib/i18n/config";
+import { defaultLocale, isLocale, type Locale } from "@/lib/i18n/config";
 
-// not-found.tsx receives no params, so it renders in the default locale.
-export default function NotFound() {
-  const dict = getDictionary(defaultLocale);
-  return (
-    <main className="not-found">
-      <h1>{dict.notFound.title}</h1>
-      <p>{dict.notFound.body}</p>
-      <Link href={localePath(defaultLocale)} className="btn-primary">
-        {dict.notFound.back}
-      </Link>
-    </main>
-  );
+// Rendered when a page under a locale calls notFound(). It gets no params,
+// so the locale comes from next/root-params. (Unmatched URLs are served by
+// app/global-not-found.tsx instead.)
+async function currentLocale(): Promise<Locale> {
+  const locale = await rootLocale();
+  return locale && isLocale(locale) ? locale : defaultLocale;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const dict = getDictionary(await currentLocale());
+  return { title: `404 — ${dict.notFound.title}`, robots: { index: false } };
+}
+
+export default async function NotFound() {
+  return <NotFoundPage locale={await currentLocale()} />;
 }

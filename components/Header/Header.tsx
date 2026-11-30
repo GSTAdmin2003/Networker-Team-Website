@@ -15,7 +15,14 @@ import styles from "./Header.module.css";
 // Order of the pills matches the original site.
 const switcherOrder: Locale[] = ["ka", "ru", "en"];
 
-export function Header({ locale, dict }: { locale: Locale; dict: HeaderDictionary }) {
+type Props = {
+  locale: Locale;
+  dict: HeaderDictionary;
+  /** Prefix for the section anchors: empty on the home page, its path elsewhere. */
+  home?: string;
+};
+
+export function Header({ locale, dict, home = "" }: Props) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   // Desktop mega menu opens on :hover / :focus-within in CSS; this flag
@@ -99,7 +106,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: HeaderDictionar
         <nav id="mainNav" className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`}>
           <ul className={styles.navList}>
             <li className={styles.navItem}>
-              <a href="#top" onClick={closeAll} {...current("hero")}>
+              <a href={`${home}#top`} onClick={closeAll} {...current("hero")}>
                 {dict.nav.home}
               </a>
             </li>
@@ -112,7 +119,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: HeaderDictionar
               <div className={styles.servicesRow}>
                 <a
                   ref={servicesLink}
-                  href="#services"
+                  href={`${home}#services`}
                   onClick={closeAll}
                   {...current("services")}
                 >
@@ -138,7 +145,7 @@ export function Header({ locale, dict }: { locale: Locale; dict: HeaderDictionar
                       const Icon = serviceIcons[id];
                       return (
                         <li key={id}>
-                          <a href={`#${serviceAnchor(id)}`} onClick={closeAll}>
+                          <a href={`${home}#${serviceAnchor(id)}`} onClick={closeAll}>
                             <Icon aria-hidden /> {dict.serviceTitles[id]}
                           </a>
                         </li>
@@ -149,12 +156,12 @@ export function Header({ locale, dict }: { locale: Locale; dict: HeaderDictionar
               </div>
             </li>
             <li className={styles.navItem}>
-              <a href="#about" onClick={closeAll} {...current("about")}>
+              <a href={`${home}#about`} onClick={closeAll} {...current("about")}>
                 {dict.nav.about}
               </a>
             </li>
             <li className={styles.navItem}>
-              <a href="#contact" onClick={closeAll} {...current("contact")}>
+              <a href={`${home}#contact`} onClick={closeAll} {...current("contact")}>
                 {dict.nav.contact}
               </a>
             </li>

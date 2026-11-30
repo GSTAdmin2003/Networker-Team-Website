@@ -168,6 +168,14 @@ section[id],
   text-align: center;
 }
 
+.not-found-code {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--primary-color);
+  opacity: 0.25;
+}
+
 .not-found h1 {
   font-size: 34px;
   font-weight: 800;

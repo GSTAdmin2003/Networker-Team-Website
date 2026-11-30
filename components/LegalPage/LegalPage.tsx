@@ -30,6 +30,7 @@ export function LegalPage({ locale, page }: { locale: Locale; page: LegalPageId 
                 <li key={l}>
                   <Link
                     href={localePath(l, `/${page}`)}
+                    prefetch={false}
                     hrefLang={l}
                     lang={l}
                     title={dict.languageNames[l]}

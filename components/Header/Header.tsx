@@ -224,6 +224,7 @@ export function Header({ locale, dict, home = "" }: Props) {
               <Link
                 key={l}
                 href={localePath(l)}
+                prefetch={false}
                 hrefLang={l}
                 title={dict.languageNames[l]}
                 className={`${styles.langPill} ${l === locale ? styles.langActive : ""}`}

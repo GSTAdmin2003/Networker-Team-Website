@@ -148,4 +148,36 @@
   .article h1 {
     font-size: 28px;
   }
+
+  /* 44px tap targets, as on the home page (#595). Language links grow to
+     44px wide and a ::after makes them and the back link 44px high without
+     moving anything. */
+  .langs a,
+  .back {
+    position: relative;
+  }
+
+  .langs a {
+    min-width: 44px;
+    text-align: center;
+  }
+
+  .langs a::after,
+  .back::after {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
+
+  .back::after {
+    inset: -10px 0;
+  }
+
+  /* The phone/email lines are only 27px apart when the two phones stack at
+     360px, too close for overlapping hit areas, so these links get real 44px
+     lines (inline-block also keeps a number from breaking mid-way). */
+  .company dd a {
+    display: inline-block;
+    line-height: 44px;
+  }
 }

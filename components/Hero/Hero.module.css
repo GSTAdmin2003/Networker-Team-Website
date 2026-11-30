@@ -185,6 +185,16 @@
   }
 }
 
+/* Small phones: the longest ka/ru h1 words (პროფესიონალური, Профессиональные)
+   are ~10.2em wide, so at 34px they exceed the 320px column at 360px and
+   overflow-wrap splits them mid-word. Scale the size with the viewport so the
+   longest word fits; English words are short and keep 34px. */
+@media (max-width: 400px) {
+  .copy h1:not(:lang(en)) {
+    font-size: clamp(24px, 8vw, 32px);
+  }
+}
+
 /* Full-width CTAs on phones only; from 700px they keep their natural width. */
 @media (max-width: 699px) {
   .buttons > * {

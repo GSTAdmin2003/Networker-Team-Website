@@ -126,4 +126,40 @@
     grid-template-columns: 1fr;
     gap: 30px;
   }
+
+  /* 44px-high tap targets. Lists are pulled up/down by the extra padding so
+     the spacing around them stays as it was. */
+  .links,
+  .contactInfo {
+    margin: -13px 0 -2px;
+  }
+
+  .links li,
+  .contactInfo li {
+    margin-bottom: 0;
+  }
+
+  .links a,
+  .contactInfo a {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .contactInfo li {
+    min-height: 44px;
+  }
+
+  .legalLinks {
+    row-gap: 0;
+    margin-top: -14px;
+    margin-bottom: 0;
+  }
+
+  .legalLinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }

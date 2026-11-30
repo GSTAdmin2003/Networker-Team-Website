@@ -241,5 +241,6 @@ export const ru: Dictionary = {
     toggleServices: "Показать список услуг",
     languages: "Выбор языка",
     home: "Главная страница",
+    skipToContent: "Перейти к содержимому",
   },
 };

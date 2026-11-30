@@ -24,7 +24,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <>
       <Header locale={locale} dict={toHeaderDictionary(dict)} />
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         <Hero dict={dict} />
         <Services dict={dict} />
         <About dict={dict} />

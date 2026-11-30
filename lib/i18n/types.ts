@@ -102,6 +102,7 @@ export type Dictionary = {
     toggleServices: string;
     languages: string;
     home: string;
+    skipToContent: string;
   };
 };
 

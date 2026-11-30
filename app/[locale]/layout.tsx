@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import { fontVariables } from "@/app/fonts";
+import { SkipLink } from "@/components/SkipLink/SkipLink";
+import { getDictionary } from "@/lib/i18n";
 import { isLocale, locales } from "@/lib/i18n/config";
 import "../globals.css";
 
@@ -16,7 +18,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
 
   return (
     <html lang={locale} className={fontVariables}>
-      <body>{children}</body>
+      <body>
+        <SkipLink label={getDictionary(locale).a11y.skipToContent} />
+        {children}
+      </body>
     </html>
   );
 }

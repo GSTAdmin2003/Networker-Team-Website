@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { fontVariables } from "@/app/fonts";
 import { NotFoundPage } from "@/components/NotFound/NotFoundPage";
+import { SkipLink } from "@/components/SkipLink/SkipLink";
 import { getDictionary } from "@/lib/i18n";
 import { defaultLocale, isLocale, type Locale } from "@/lib/i18n/config";
 import { LOCALE_HEADER } from "@/lib/i18n/request";
@@ -25,6 +26,7 @@ export default async function GlobalNotFound() {
   return (
     <html lang={locale} className={fontVariables}>
       <body>
+        <SkipLink label={getDictionary(locale).a11y.skipToContent} />
         <NotFoundPage locale={locale} />
       </body>
     </html>

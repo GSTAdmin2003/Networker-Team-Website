@@ -242,5 +242,6 @@ export const ka: Dictionary = {
     toggleServices: "სერვისების სიის ჩვენება",
     languages: "ენის არჩევა",
     home: "მთავარი გვერდი",
+    skipToContent: "მთავარ შინაარსზე გადასვლა",
   },
 };

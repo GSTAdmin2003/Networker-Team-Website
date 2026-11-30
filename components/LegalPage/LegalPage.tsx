@@ -44,7 +44,7 @@ export function LegalPage({ locale, page }: { locale: Locale; page: LegalPageId 
         </div>
       </header>
 
-      <main id="top" className={styles.main}>
+      <main id="top" tabIndex={-1} className={styles.main}>
         <article className={styles.article}>
           <Link href={home} className={styles.back}>
             ← {legal.backHome}

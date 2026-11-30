@@ -12,7 +12,7 @@ export function NotFoundPage({ locale }: { locale: Locale }) {
   return (
     <>
       <Header locale={locale} dict={toHeaderDictionary(dict)} home={home} />
-      <main id="top" className="not-found">
+      <main id="top" tabIndex={-1} className="not-found">
         <p className="not-found-code" aria-hidden>
           404
         </p>

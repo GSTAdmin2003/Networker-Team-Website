@@ -239,5 +239,6 @@ export const en: Dictionary = {
     toggleServices: "Show services list",
     languages: "Choose language",
     home: "Home page",
+    skipToContent: "Skip to content",
   },
 };

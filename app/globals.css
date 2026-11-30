@@ -185,3 +185,9 @@ section[id],
 .not-found p {
   color: var(--text-muted);
 }
+
+/* <main id="top"> is focusable (tabIndex -1) so the skip link moves focus into
+   it; programmatic focus there needs no ring. */
+main#top:focus {
+  outline: none;
+}

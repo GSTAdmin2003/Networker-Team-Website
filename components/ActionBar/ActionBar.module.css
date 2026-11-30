@@ -12,7 +12,8 @@
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     height: var(--action-bar-height);
-    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    /* 9px top: the 1px border would otherwise leave the buttons 43px high. */
+    padding: 9px 16px calc(10px + env(safe-area-inset-bottom));
     background: rgba(255, 255, 255, 0.96);
     border-top: 1px solid var(--border-color);
     box-shadow: 0 -6px 20px rgba(11, 25, 44, 0.06);
@@ -32,6 +33,7 @@
   border-radius: var(--radius-sm);
   font-weight: 600;
   font-size: 15px;
+  min-height: 44px;
   touch-action: manipulation;
 }
 

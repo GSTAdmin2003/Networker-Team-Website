@@ -265,3 +265,16 @@
     margin-bottom: -10px;
   }
 }
+
+@media (max-width: 768px) {
+  /* 44px-high tap targets for the phone/email links, layout unchanged. */
+  .details dd a {
+    position: relative;
+  }
+
+  .details dd a::after {
+    content: "";
+    position: absolute;
+    inset: -12px 0;
+  }
+}

@@ -157,4 +157,17 @@
   .row:hover {
     background-color: transparent;
   }
+
+  /* 44px-high tap targets without changing the layout. */
+  .ask,
+  .alternatives a {
+    position: relative;
+  }
+
+  .ask::after,
+  .alternatives a::after {
+    content: "";
+    position: absolute;
+    inset: -11px 0;
+  }
 }

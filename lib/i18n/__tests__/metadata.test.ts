@@ -42,4 +42,11 @@ describe("buildMetadata", () => {
     });
     expect(buildMetadata("en", page).title).toBe("Privacy Policy — NETWORKER");
   });
+
+  it("uses a 1200x630 share image for Open Graph and Twitter", () => {
+    const image = { url: "/images/og-image.png", width: 1200, height: 630, alt: "NETWORKER" };
+    const meta = buildMetadata("en");
+    expect(meta.openGraph?.images).toEqual([image]);
+    expect(meta.twitter).toMatchObject({ card: "summary_large_image", images: [image] });
+  });
 });

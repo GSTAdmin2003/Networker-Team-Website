@@ -16,6 +16,8 @@ export function buildMetadata(locale: Locale, page?: PageMeta): Metadata {
   );
   languages["x-default"] = localePath("ka", path);
 
+  const image = { url: "/images/og-image.png", width: 1200, height: 630, alt: brand.title };
+
   return {
     metadataBase: new URL(siteUrl),
     title,
@@ -28,7 +30,8 @@ export function buildMetadata(locale: Locale, page?: PageMeta): Metadata {
       description,
       url: localePath(locale, path),
       locale: ogLocales[locale],
-      images: [{ url: "/images/logo2.png", width: 570, height: 363 }],
+      images: [image],
     },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }

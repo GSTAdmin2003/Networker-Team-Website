@@ -18,7 +18,7 @@ export function LegalPage({ locale, page }: { locale: Locale; page: LegalPageId 
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link href={home} className={styles.logo} aria-label={dict.a11y.home}>
-            <Image src="/images/logo-main.svg" alt="" width={46} height={45} unoptimized priority />
+            <Image src="/images/logo-main.webp" alt="" width={46} height={45} unoptimized priority />
             <span className={styles.brandText}>
               <span className={styles.brandTitle}>{brand.title}</span>
               <span className={styles.brandSubtitle}>{brand.subtitle}</span>

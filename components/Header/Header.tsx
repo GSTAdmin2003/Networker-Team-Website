@@ -139,7 +139,7 @@ export function Header({ locale, dict, home = "" }: Props) {
           onClick={closeAll}
         >
           <Image
-            src="/images/logo-main.svg"
+            src="/images/logo-main.webp"
             alt=""
             width={46}
             height={45}

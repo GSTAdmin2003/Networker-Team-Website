@@ -49,7 +49,7 @@ for spec in "/xx|ka|/" "/en/xx|en|/en" "/ru/xx/yy|ru|/ru"; do
 	check "$path 404 links home to $home" "$(grep -q "class=\"btn-primary\" href=\"$home\"" <<<"$body" && echo 1)"
 done
 check "/ru/xx 404 has no Georgian 404 text" "$(curl -s "$BASE/ru/xx" | grep -q 'გვერდი ვერ მოიძებნა\|მთავარ გვერდზე' || echo 1)"
-check "/images/logo-main.svg -> 200" "$([ "$(status /images/logo-main.svg)" = 200 ] && echo 1)"
+check "/images/logo-main.webp -> 200" "$([ "$(status /images/logo-main.webp)" = 200 ] && echo 1)"
 
 css="$(curl -s "$BASE/en" | grep -oE '/_next/static/[^"]+\.css' | head -1)"
 check "stylesheet $css -> 200" "$([ -n "$css" ] && [ "$(status "$css")" = 200 ] && echo 1)"

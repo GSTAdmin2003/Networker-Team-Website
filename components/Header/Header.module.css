@@ -457,3 +457,38 @@
     filter: drop-shadow(0 2px 5px rgba(16, 185, 129, 0.4));
   }
 }
+
+/* Smallest phones (#954): logo + language switch + burger need ~354px, so
+   below 360px the page scrolled sideways. Tighten gutters, gaps and the brand
+   text; the 44px tap targets stay. */
+@media (max-width: 340px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .logo {
+    gap: 8px;
+  }
+
+  .logoImg {
+    height: 32px;
+  }
+
+  .brandTitle {
+    font-size: 12px;
+  }
+
+  .brandSubtitle {
+    font-size: 7px;
+    letter-spacing: 0.6px;
+  }
+
+  .utils {
+    gap: 6px;
+  }
+
+  .langSwitch {
+    padding: 2px;
+    gap: 0;
+  }
+}

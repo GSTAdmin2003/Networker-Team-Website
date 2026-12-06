@@ -287,3 +287,12 @@
     margin-block: -12px;
   }
 }
+
+/* Smallest phones (#954): "Follow us" plus four social icons is ~304px wide
+   and can't shrink, so in ka the column overflowed at 320px. Let the icons
+   wrap under the label. */
+@media (max-width: 340px) {
+  .socials {
+    flex-wrap: wrap;
+  }
+}

@@ -21,6 +21,8 @@ const pages = [
 const viewports = [
   { name: "desktop", width: 1280, height: 900 },
   { name: "mobile", width: 375, height: 812 },
+  // Smallest phones: the header used to overflow here (#954).
+  { name: "small", width: 320, height: 640 },
 ];
 
 let failures = 0;

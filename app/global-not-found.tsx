@@ -18,7 +18,8 @@ async function requestLocale(): Promise<Locale> {
 
 export async function generateMetadata(): Promise<Metadata> {
   const dict = getDictionary(await requestLocale());
-  return { title: `404 — ${dict.notFound.title}`, robots: { index: false } };
+  // No `robots` here: Next.js already emits noindex on 404 responses.
+  return { title: `404 — ${dict.notFound.title}` };
 }
 
 export default async function GlobalNotFound() {

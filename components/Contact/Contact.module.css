@@ -277,6 +277,14 @@
   }
 }
 
+/* Desktop: >=24px hit area for the phone/email links (WCAG 2.5.8).
+   Vertical padding on an inline link doesn't move the layout. */
+@media (min-width: 769px) {
+  .details dd a {
+    padding-block: 4px;
+  }
+}
+
 @media (max-width: 768px) {
   /* 44px-high tap targets for the phone/email links; the negative margins
      keep the layout as it was. */

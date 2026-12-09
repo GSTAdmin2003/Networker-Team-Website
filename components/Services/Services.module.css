@@ -128,6 +128,18 @@
   }
 }
 
+/* Desktop: >=24px hit area (WCAG 2.5.8); the negative margins cancel the
+   padding so the layout doesn't move. */
+@media (min-width: 769px) {
+  /* .ask is inline-flex and the .alternatives links are flex items, so
+     padding alone grows them. */
+  .ask,
+  .alternatives a {
+    padding-block: 4px;
+    margin-block: -4px;
+  }
+}
+
 @media (max-width: 992px) {
   .section {
     padding: 88px 20px;

@@ -115,6 +115,22 @@
   color: var(--white);
 }
 
+/* Desktop: >=24px hit area for the small text links (WCAG 2.5.8). Vertical
+   padding on an inline link doesn't move the layout (inline-block would:
+   long ka labels wrap with a shorter line height). The contact links are
+   flex items, so their padding is cancelled by negative margins. */
+@media (min-width: 769px) {
+  .links a,
+  .legalLinks a {
+    padding-block: 4px;
+  }
+
+  .contactInfo a {
+    padding-block: 4px;
+    margin-block: -4px;
+  }
+}
+
 @media (max-width: 992px) {
   .container {
     grid-template-columns: 1fr 1fr;

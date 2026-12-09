@@ -18,7 +18,8 @@ export const ka: Dictionary = {
     titleHighlight: "საბუღალტრო და საკონსულტაციო",
     titleAfter: "სერვისები თქვენი ბიზნესისთვის",
     lead: "ჩვენ გთავაზობთ სრულ გამჭვირვალობას, ოპერატიულობასა და კანონმდებლობასთან სრულ შესაბამისობას. მიანდეთ თქვენი ფინანსები პროფესიონალებს.",
-    ctaPrimary: "მოგვწერეთ WhatsApp-ში",
+    // U+2060 WORD JOINER after the hyphen: keeps "WhatsApp-ში" on one line.
+    ctaPrimary: "მოგვწერეთ WhatsApp-\u2060ში",
     ctaSecondary: "სერვისების ნახვა",
     panelTitle: "დაგვიკავშირდით პირდაპირ",
     chat: "ჩატის გახსნა",

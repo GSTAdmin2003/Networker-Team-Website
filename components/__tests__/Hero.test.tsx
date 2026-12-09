@@ -35,4 +35,11 @@ describe("Hero", () => {
       "https://t.me/+995597205252",
     ]);
   });
+
+  it("keeps the ka CTA's \"WhatsApp-ში\" from breaking after the hyphen", () => {
+    // A word joiner (U+2060) after the hyphen; the visible wording is unchanged.
+    const ka = getDictionary("ka").hero.ctaPrimary;
+    expect(ka).toContain("WhatsApp-\u2060ში");
+    expect(ka.replace("\u2060", "")).toBe("მოგვწერეთ WhatsApp-ში");
+  });
 });

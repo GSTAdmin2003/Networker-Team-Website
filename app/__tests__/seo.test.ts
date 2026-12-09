@@ -1,6 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import robots from "../robots";
 import sitemap from "../sitemap";
+
+vi.mock("next/headers", () => ({ headers: async () => new Headers() }));
+vi.mock("next/root-params", () => ({ locale: async () => "en" }));
+vi.mock("@/app/fonts", () => ({ fontVariables: "" }));
 
 const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -43,5 +47,16 @@ describe("asset cache headers", () => {
     for (const source of ["/images/:path*", "/icon.png", "/apple-icon.png", "/favicon.ico"]) {
       expect(cache(source), source).toBe(week);
     }
+  });
+});
+
+// Next.js already emits <meta name="robots" content="noindex"> on every 404,
+// so the not-found metadata must not add a second one.
+describe("404 metadata", () => {
+  it.each(["../global-not-found", "../[locale]/not-found"])("%s sets no robots", async (path) => {
+    const { generateMetadata } = await import(path);
+    const metadata = await generateMetadata();
+    expect(metadata.title).toMatch(/^404 — /);
+    expect(metadata).not.toHaveProperty("robots");
   });
 });

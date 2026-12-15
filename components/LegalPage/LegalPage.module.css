@@ -140,6 +140,14 @@
   text-decoration: underline;
 }
 
+/* Desktop: >=24px hit area for the phone/email links (WCAG 2.5.8), as in
+   Contact (#27). Vertical padding on an inline link doesn't move the layout. */
+@media (min-width: 769px) {
+  .company dd a {
+    padding-block: 4px;
+  }
+}
+
 @media (max-width: 768px) {
   .main {
     padding: 40px 20px 72px;

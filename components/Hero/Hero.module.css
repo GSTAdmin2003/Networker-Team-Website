@@ -97,7 +97,7 @@
 }
 
 .phone {
-  background: var(--brand-gradient);
+  background: var(--brand-gradient-text);
 }
 
 .whatsapp {
@@ -136,7 +136,7 @@
 }
 
 .channel:hover .chevron {
-  color: var(--brand-green);
+  color: var(--brand-green-text);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -157,7 +157,7 @@
 }
 
 .address svg {
-  color: var(--brand-green);
+  color: var(--brand-green-text);
   flex-shrink: 0;
 }
 

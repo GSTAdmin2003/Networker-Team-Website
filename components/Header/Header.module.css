@@ -196,7 +196,7 @@
 }
 
 .servicesList a svg {
-  color: var(--brand-green);
+  color: var(--brand-green-text);
   width: 22px;
   flex-shrink: 0;
 }
@@ -239,7 +239,7 @@
 }
 
 .langPill:hover {
-  color: var(--brand-green);
+  color: var(--brand-green-text);
   background-color: rgba(16, 185, 129, 0.08);
   transform: translateY(-1px);
 }

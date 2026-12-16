@@ -51,6 +51,14 @@ describe("brand colours behind or as text", () => {
     ["components/Header/Header.module.css", ".langActive:hover", "background: var(--brand-gradient-text)"],
     ["components/Header/Header.module.css", ".brandSubtitle", "background: var(--brand-gradient-text)"],
     ["components/LegalPage/LegalPage.module.css", ".brandSubtitle", "color: var(--brand-green-text)"],
+    // #1181: hover/active text and icons on light backgrounds, and the Hero phone tile
+    ["components/Header/Header.module.css", ".servicesList a svg", "color: var(--brand-green-text)"],
+    ["components/Header/Header.module.css", ".langPill:hover", "color: var(--brand-green-text)"],
+    ["components/Hero/Hero.module.css", ".channel:hover .chevron", "color: var(--brand-green-text)"],
+    ["components/Hero/Hero.module.css", ".address svg", "color: var(--brand-green-text)"],
+    ["components/Hero/Hero.module.css", ".phone", "background: var(--brand-gradient-text)"],
+    ["components/Services/Services.module.css", ".icon", "color: var(--brand-green-text)"],
+    ["components/Contact/Contact.module.css", ".details dt svg", "color: var(--brand-green-text)"],
   ])("%s %s uses the text-safe brand colour", (file, selector, decl) => {
     expect(rule(read(file), selector)).toContain(decl);
   });

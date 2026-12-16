@@ -142,7 +142,7 @@
 }
 
 .details dt svg {
-  color: var(--brand-green);
+  color: var(--brand-green-text);
 }
 
 .details dd {

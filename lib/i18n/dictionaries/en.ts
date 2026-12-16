@@ -236,6 +236,7 @@ export const en: Dictionary = {
   a11y: {
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    mainNav: "Main navigation",
     toggleServices: "Show services list",
     languages: "Choose language",
     home: "Home page",

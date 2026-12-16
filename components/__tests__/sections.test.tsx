@@ -129,6 +129,13 @@ describe("Footer", () => {
     );
   });
 
+  it("titles its columns without headings, so the page outline skips no level", () => {
+    render(<Footer dict={dict} locale="en" />);
+    const footer = screen.getByRole("contentinfo");
+    expect(within(footer).queryAllByRole("heading")).toHaveLength(0);
+    expect(within(footer).getByText(dict.footer.navigation).tagName).toBe("P");
+  });
+
   it("links the legal pages in the current locale", () => {
     render(<Footer dict={dict} locale="en" />);
     expect(screen.getByRole("link", { name: "Privacy Policy" })).toHaveAttribute("href", "/en/privacy");

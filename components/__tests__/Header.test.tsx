@@ -204,3 +204,18 @@ describe("Header language switch", () => {
     external.forEach((a) => expect(a).toHaveAttribute("rel", "noopener noreferrer"));
   });
 });
+
+describe("Header landmarks and outline", () => {
+  it.each(["ka", "en", "ru"] as const)("labels the main nav in %s", (locale) => {
+    const { dict } = setup(locale);
+    const nav = document.getElementById("mainNav");
+    expect(nav).toHaveAccessibleName(dict.a11y.mainNav);
+    expect(dict.a11y.mainNav).not.toBe("");
+  });
+
+  it("renders no heading inside the header", () => {
+    const { container, dict } = setup();
+    expect(container.querySelector("h1, h2, h3, h4, h5, h6")).toBeNull();
+    expect(screen.getByText(dict.nav.ourServices).tagName).toBe("P");
+  });
+});

@@ -156,7 +156,12 @@ export function Header({ locale, dict, home = "" }: Props) {
           </span>
         </Link>
 
-        <nav ref={navRef} id="mainNav" className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`}>
+        <nav
+          ref={navRef}
+          id="mainNav"
+          aria-label={dict.a11y.mainNav}
+          className={`${styles.nav} ${menuOpen ? styles.navOpen : ""}`}
+        >
           <ul className={styles.navList}>
             <li className={styles.navItem}>
               <a href={`${home}#top`} onClick={closeAll} {...current("hero")}>
@@ -192,7 +197,7 @@ export function Header({ locale, dict, home = "" }: Props) {
               </div>
               <div ref={megaMenu} className={styles.megaMenu} id="servicesMenu">
                 <div className={styles.megaContent}>
-                  <h4>{dict.nav.ourServices}</h4>
+                  <p className={styles.megaTitle}>{dict.nav.ourServices}</p>
                   <ul className={styles.servicesList}>
                     {serviceIds.map((id) => {
                       const Icon = serviceIcons[id];

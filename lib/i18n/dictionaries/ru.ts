@@ -238,6 +238,7 @@ export const ru: Dictionary = {
   a11y: {
     openMenu: "Открыть меню",
     closeMenu: "Закрыть меню",
+    mainNav: "Основная навигация",
     toggleServices: "Показать список услуг",
     languages: "Выбор языка",
     home: "Главная страница",

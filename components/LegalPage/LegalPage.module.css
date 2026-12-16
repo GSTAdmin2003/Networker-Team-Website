@@ -36,7 +36,7 @@
 .brandSubtitle {
   font-size: 9px;
   font-weight: 700;
-  color: var(--brand-green);
+  color: var(--brand-green-text);
   letter-spacing: 1.2px;
   text-transform: uppercase;
   margin-top: 2px;

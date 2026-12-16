@@ -179,3 +179,8 @@
     min-height: 44px;
   }
 }
+
+/* The global brand-blue focus ring is ~2:1 on the dark footer (WCAG 1.4.11). */
+.footer :focus-visible {
+  outline-color: var(--white);
+}

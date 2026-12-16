@@ -72,13 +72,14 @@ section[id],
   scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
-/* Room for the fixed mobile action bar (components/ActionBar). */
+/* Room for the fixed mobile action bar (components/ActionBar), only on pages
+   that render it: legal pages have none and would show a blank strip. */
 @media (max-width: 768px) {
-  html {
+  html:has([data-action-bar]) {
     scroll-padding-bottom: var(--action-bar-height);
   }
 
-  body {
+  body:has([data-action-bar]) {
     padding-bottom: var(--action-bar-height);
   }
 }

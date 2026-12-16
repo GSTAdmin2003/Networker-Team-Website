@@ -7,7 +7,7 @@ import styles from "./ActionBar.module.css";
 /** Fixed bottom bar on phones: the two fastest ways to reach us, one thumb away. */
 export function ActionBar({ dict }: { dict: Dictionary }) {
   return (
-    <nav className={styles.bar} aria-label={dict.contact.primaryTitle}>
+    <nav className={styles.bar} data-action-bar aria-label={dict.contact.primaryTitle}>
       <a href={contacts.phone.href} className={`${styles.action} ${styles.call}`}>
         <FaPhone aria-hidden />
         {dict.actionBar.call}

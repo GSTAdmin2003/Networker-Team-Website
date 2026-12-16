@@ -49,7 +49,7 @@
 .brandSubtitle {
   font-size: 10px;
   font-weight: 700;
-  background: var(--brand-gradient);
+  background: var(--brand-gradient-text);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -244,7 +244,7 @@
 
 .langActive,
 .langActive:hover {
-  background: var(--brand-gradient);
+  background: var(--brand-gradient-text);
   color: var(--white);
   box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4);
   transform: scale(1.05);

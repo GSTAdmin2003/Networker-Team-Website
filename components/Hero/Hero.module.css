@@ -101,7 +101,8 @@
 }
 
 .whatsapp {
-  background: #25d366;
+  /* darker WhatsApp green: white icon needs >=3:1 */
+  background: #047857;
 }
 
 .telegram {

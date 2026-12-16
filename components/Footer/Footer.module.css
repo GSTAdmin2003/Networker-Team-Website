@@ -49,7 +49,8 @@
   line-height: 1.6;
 }
 
-.container h4 {
+/* Column titles: styled <p>s, not headings, so the page outline skips no level. */
+.colTitle {
   font-size: 16px;
   font-weight: 700;
   margin-bottom: 20px;

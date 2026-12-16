@@ -99,6 +99,7 @@ export type Dictionary = {
   a11y: {
     openMenu: string;
     closeMenu: string;
+    mainNav: string;
     toggleServices: string;
     languages: string;
     home: string;

@@ -31,7 +31,7 @@ export function Footer({ dict, locale, home = "" }: Props) {
         </div>
 
         <div>
-          <h4>{footer.navigation}</h4>
+          <p className={styles.colTitle}>{footer.navigation}</p>
           <ul className={styles.links}>
             <li>
               <a href={`${home}#top`}>{nav.home}</a>
@@ -49,7 +49,7 @@ export function Footer({ dict, locale, home = "" }: Props) {
         </div>
 
         <div>
-          <h4>{footer.services}</h4>
+          <p className={styles.colTitle}>{footer.services}</p>
           <ul className={styles.links}>
             {serviceIds.map((id) => (
               <li key={id}>
@@ -60,7 +60,7 @@ export function Footer({ dict, locale, home = "" }: Props) {
         </div>
 
         <div>
-          <h4>{footer.contactInfo}</h4>
+          <p className={styles.colTitle}>{footer.contactInfo}</p>
           <ul className={styles.contactInfo}>
             <li>
               <FaLocationDot aria-hidden /> {contact.address.value}

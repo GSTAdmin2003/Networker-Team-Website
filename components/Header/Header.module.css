@@ -168,7 +168,9 @@
   padding: 35px 20px;
 }
 
-.megaContent h4 {
+/* Menu title: a styled <p>, not a heading (it sits in <header>, before the h1). */
+.megaTitle {
+  font-weight: 700;
   font-size: 16px;
   margin-bottom: 20px;
   color: var(--primary-color);

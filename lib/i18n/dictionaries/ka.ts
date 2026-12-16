@@ -240,6 +240,7 @@ export const ka: Dictionary = {
   a11y: {
     openMenu: "მენიუს გახსნა",
     closeMenu: "მენიუს დახურვა",
+    mainNav: "მთავარი ნავიგაცია",
     toggleServices: "სერვისების სიის ჩვენება",
     languages: "ენის არჩევა",
     home: "მთავარი გვერდი",

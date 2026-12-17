@@ -271,7 +271,8 @@
 }
 
 .telegram {
-  background: linear-gradient(135deg, #2aabee 0%, #229ed9 100%);
+  /* darker Telegram blue: white icon needs >=3:1 at both ends */
+  background: linear-gradient(135deg, #1d8fc4 0%, #1a86b8 100%);
 }
 
 .whatsapp {

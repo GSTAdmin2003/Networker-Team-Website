@@ -106,7 +106,8 @@
 }
 
 .telegram {
-  background: #229ed9;
+  /* darker Telegram blue: white icon needs >=3:1 */
+  background: #1a86b8;
 }
 
 .channelText {
